@@ -29,11 +29,17 @@ function App() {
         setCart(cart.filter(item => item.id !== id))
     }
 
+    function addQuantity(id) {
+        setCart(cart.map(item =>
+            item.id == id ? { ...item, quantity: item.quantity + 1 }: item
+        ))
+    }
+
     return (
         <main className="max-w-[1200px] mx-auto px-8 py-16 font-sans">
             <Header count={products.length} />
             <ProductList products={products} onAddToCart={addToCart} />
-            <Cart cart={cart} onRemove={removeFromCart} />
+            <Cart cart={cart} onRemove={removeFromCart} onAdd={addQuantity}/>
         </main>
     );
 }
